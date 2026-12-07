@@ -30,7 +30,7 @@ class Workshop(unittest.TestCase):
         self.source.stop()
         self.source = self._run(serve_source(self.source_db))
 
-    def reopen_listener(self, *, loss=None):
+    def reopen_listener(self, *, loss=None, review_url=None):
         self.listener.stop()
         handler = ListenerHandler
         if loss is not None:
@@ -42,11 +42,17 @@ class Workshop(unittest.TestCase):
                         return
                     super().send_result(status, result)
             handler = LostReplyHandler
-        self.listener = self._run(serve_listener(self.listener_db, handler=handler))
+        self.listener = self._run(serve_listener(self.listener_db, handler=handler,
+                                                review_url=review_url))
 
     def reopen_review(self):
         self.review.stop()
         self.review = self._run(serve_review(self.review_db, self.source_db, self.listener_db))
+
+    def reopen_review_on_port(self, port):
+        self.review.stop()
+        self.review = self._run(serve_review(self.review_db, self.source_db,
+                                             self.listener_db, port=port))
 
     def api(self, server, route, body=None, *, status=200, error=None, **query):
         received, result = exchange(server, route, body, **query)
