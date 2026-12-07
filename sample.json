@@ -1,0 +1,14 @@
+{
+  "tracks": [
+    {"track": "music", "revision": "1", "kind": "bed", "samples": [100, 100, 100, 100, 100, 100]},
+    {"track": "voice-A", "revision": "1", "kind": "narration", "samples": [70, 70, 70, null]},
+    {"track": "voice-B", "revision": "1", "kind": "narration", "samples": [70, 70]}
+  ],
+  "draft": {
+    "draft": "tour",
+    "chapters": [
+      {"chapter": "A", "bed": {"track": "music", "revision": "1", "start": 0, "stop": 4}, "narration": {"track": "voice-A", "revision": "1", "start": 0, "stop": 4}},
+      {"chapter": "B", "bed": {"track": "music", "revision": "1", "start": 4, "stop": 6}, "narration": {"track": "voice-B", "revision": "1", "start": 0, "stop": 2}}
+    ]
+  }
+}
